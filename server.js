@@ -68,7 +68,9 @@ app.post("/api/tts", async (req, res) => {
     return res.status(500).json({ error: "Không thể tạo giọng đọc AI." });
   }
 });
-
+app.get("/health", (req, res) => {
+  res.status(200).send("OK");
+});
 app.listen(PORT, () => {
   console.log(`AI Voice Plugin API đang chạy tại: http://localhost:${PORT}`);
   console.log(`File nhúng plugin: http://localhost:${PORT}/voice-plugin.js`);
